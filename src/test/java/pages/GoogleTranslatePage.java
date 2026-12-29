@@ -8,6 +8,8 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 
 public class GoogleTranslatePage {
@@ -15,27 +17,25 @@ public class GoogleTranslatePage {
     private final WebDriver driver;
     private final WebDriverWait wait;
 
-    // Locators
-    private final By sourceText = By.cssSelector("textarea[aria-label]");
-    private final By translatedText = By.cssSelector("span[jsname='W297wb']");
+    private final By translatedText =
+            By.cssSelector("span[jsname='W297wb']");
 
     public GoogleTranslatePage() {
         this.driver = DriverManager.getDriver();
         this.wait = new WebDriverWait(driver, Duration.ofSeconds(15));
     }
 
-    public void open() {
+    public void open(String text) {
+        String encodedText = URLEncoder.encode(
+                text,
+                StandardCharsets.UTF_8
+        );
+
         driver.get(
-                "https://translate.google.com/?sl=en&tl=ru&text=Hello&op=translate"
+                "https://translate.google.com/?sl=en&tl=ru&text="
+                        + encodedText
+                        + "&op=translate"
         );
-    }
-
-    public void enterText(String text) {
-        WebElement input = wait.until(
-                ExpectedConditions.visibilityOfElementLocated(sourceText)
-        );
-
-        input.sendKeys(text);
     }
 
     public String getTranslation() {

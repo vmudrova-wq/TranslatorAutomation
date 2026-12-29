@@ -4,23 +4,36 @@ package tests;
 import driver.DriverManager;
 import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
+import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 import pages.GoogleTranslatePage;
 
 public class GoogleTranslateTest {
 
-    @Test
-    public void shouldTranslateHelloFromEnglishToRussian() {
+    @DataProvider(name = "translationCases")
+    public Object[][] translationCases() {
+        return new Object[][]{
+                {"Hello", "Привет"},
+                {"Good morning", "Доброе утро"},
+                {"Thank you", "Спасибо"}
+        };
+    }
+
+    @Test(dataProvider = "translationCases")
+    public void shouldTranslateEnglishToRussian(
+            String input,
+            String expectedTranslation
+    ) {
         GoogleTranslatePage translatePage = new GoogleTranslatePage();
 
-        translatePage.open();
+        translatePage.open(input);
 
         String actualTranslation = translatePage.getTranslation();
 
         Assert.assertEquals(
                 actualTranslation,
-                "Привет",
-                "Google Translate returned an unexpected translation"
+                expectedTranslation,
+                "Unexpected translation for: " + input
         );
     }
 
