@@ -15,10 +15,10 @@ public class DriverManagerTest {
 
         driver.get("https://translate.google.com/");
 
-        Assert.assertFalse(
-                driver.getTitle().isBlank(),
-                "Page title should not be empty"
-        );
+        String pageTitle = driver.getTitle();
+
+        Assert.assertNotNull(pageTitle, "Page title should not be null");
+        Assert.assertFalse(pageTitle.isBlank(), "Page title should not be empty");
     }
 
     @AfterMethod(alwaysRun = true)
