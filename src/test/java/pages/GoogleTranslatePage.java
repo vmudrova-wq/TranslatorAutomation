@@ -9,7 +9,7 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
 
-public class GoogleTranslatePage {
+public class GoogleTranslatePage implements TranslatorPage {
 
     private final WebDriver driver;
     private final WebDriverWait wait;
@@ -22,10 +22,12 @@ public class GoogleTranslatePage {
         this.wait = new WebDriverWait(driver, Duration.ofSeconds(15));
     }
 
+    @Override
     public void open() {
         driver.get("https://translate.google.com/?sl=en&tl=ru");
     }
 
+    @Override
     public void enterText(String text) {
         WebElement input = wait.until(
                 ExpectedConditions.visibilityOfElementLocated(sourceText)
@@ -35,6 +37,7 @@ public class GoogleTranslatePage {
         input.sendKeys(text);
     }
 
+    @Override
     public String getSourceText() {
         WebElement input = wait.until(
                 ExpectedConditions.visibilityOfElementLocated(sourceText)
@@ -43,6 +46,7 @@ public class GoogleTranslatePage {
         return input.getAttribute("value");
     }
 
+    @Override
     public String getTranslation() {
         WebElement result = wait.until(
                 ExpectedConditions.visibilityOfElementLocated(translatedText)
