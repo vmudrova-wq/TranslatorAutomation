@@ -35,6 +35,14 @@ public class GoogleTranslatePage {
         input.sendKeys(text);
     }
 
+    public String getSourceText() {
+        WebElement input = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(sourceText)
+        );
+
+        return input.getAttribute("value");
+    }
+
     public String getTranslation() {
         WebElement result = wait.until(
                 ExpectedConditions.visibilityOfElementLocated(translatedText)
