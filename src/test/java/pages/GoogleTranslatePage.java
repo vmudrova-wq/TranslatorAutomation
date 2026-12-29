@@ -1,4 +1,3 @@
-
 package pages;
 
 import driver.DriverManager;
@@ -15,7 +14,6 @@ public class GoogleTranslatePage {
     private final WebDriver driver;
     private final WebDriverWait wait;
 
-    // Locators
     private final By sourceText = By.cssSelector("textarea[aria-label]");
     private final By translatedText = By.cssSelector("span[jsname='W297wb']");
 
@@ -25,9 +23,7 @@ public class GoogleTranslatePage {
     }
 
     public void open() {
-        driver.get(
-                "https://translate.google.com/?sl=en&tl=ru&text=Hello&op=translate"
-        );
+        driver.get("https://translate.google.com/?sl=en&tl=ru");
     }
 
     public void enterText(String text) {
@@ -35,6 +31,7 @@ public class GoogleTranslatePage {
                 ExpectedConditions.visibilityOfElementLocated(sourceText)
         );
 
+        input.clear();
         input.sendKeys(text);
     }
 
